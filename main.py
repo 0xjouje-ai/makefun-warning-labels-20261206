@@ -25,6 +25,8 @@ def main() -> None:
     text = LABEL.strip()
     if not (1 <= len(text) <= 200) or not text.strip():
         raise ValueError("label must be 1-200 non-whitespace characters")
+    if "\n" in text or "\r" in text:
+        raise ValueError("label must be a single line")
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="") as f:
         f.write(text)
